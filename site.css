@@ -191,3 +191,8 @@ summary{padding-right:2.6rem}summary:before,summary:after{width:1.15rem}
 @media(max-width:760px){.certs{gap:5px}.certs li{font-size:clamp(.75rem,3.32vw,.9rem);padding:4px clamp(6px,2vw,8px)}.certs li:nth-child(3){order:1}.hero .btn{font-size:clamp(.86rem,3.7vw,.98rem);padding-inline:8px;white-space:nowrap}}
 @media(min-width:1800px){.certs{max-width:34rem}}
 @media(min-width:600px) and (max-width:1000px) and (max-height:500px){.top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}h1{font-size:clamp(2rem,5vw,2.8rem)}.role{font-size:.95rem}.hero .lead{font-size:.95rem;margin-top:.6em}.certs{margin-top:10px}.certs li{font-size:.76rem;padding:3px 7px}.hero .actions{margin-top:12px;gap:4px;flex-wrap:nowrap}.hero .btn{min-height:44px;font-size:.86rem;padding-inline:10px}.avail{display:none}.show{margin-inline:0}.cap{padding:10px 14px;grid-template-columns:1fr}.cap h2{grid-column:1}.slide img{height:calc(100svh - 190px)}}
+/* each country starts on one straight line across the page, with clear space before it */
+#projects .place{position:relative;padding-top:0;margin-top:clamp(56px,8.5svh,110px)}#projects .phead~.place:nth-of-type(1),#projects #in-us{margin-top:16px}
+#projects .place:before{content:"";position:absolute;inset:0 0 auto;border-top:1.5px solid var(--ink)}#projects .plate{padding-top:18px}
+#projects .plate img{margin-left:-3.5%}
+@media(max-width:760px){#projects .place{margin-top:48px}#projects .plate{padding-top:16px;margin-bottom:20px}}
