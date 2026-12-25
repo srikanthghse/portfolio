@@ -206,7 +206,7 @@ summary{padding-right:2.6rem}summary:before,summary:after{width:1.15rem}
 .certwall li:nth-child(n+9) img{-webkit-mask-image:linear-gradient(#000 90%,transparent);mask-image:linear-gradient(#000 90%,transparent)}
 @media(max-width:760px){.certwall ul{padding-inline:0}.certwall li{width:51.5%;margin:0 -.9% -1.2%}.certwall li:nth-child(n+3){z-index:1}.certwall li:nth-child(n+5){z-index:2}.certwall li:nth-child(n+7){z-index:3}.certwall li:nth-child(n+9){z-index:4;margin-bottom:-1.2%}.certwall li:nth-child(11){z-index:5;margin-bottom:0}.certwall li:nth-child(9) img,.certwall li:nth-child(10) img{-webkit-mask-image:none;mask-image:none}}
 @media print{.certwall{display:none}}
-/* credential pictures under the section title: two across, overlapping, last row fades */
+/* client certificates sit under the International safety title */.certside{grid-column:1;grid-row:1/20;padding-top:2.2rem;align-self:start;min-width:0}.certside h4{font-size:1rem;line-height:1.4;text-wrap:balance}.certside .credwall{margin-top:14px}#international{grid-template-rows:auto auto auto 1fr}@media(max-width:1100px){.certside{grid-row:auto;padding-top:12px}#international{grid-template-rows:none}}@media print{.certside{display:none}}/* credential pictures under the section title: two across, overlapping, last row fades */
 .credwall{display:flex;flex-wrap:wrap;max-width:27rem;margin-top:20px;padding:4px 0 0 1%;isolation:isolate}
 .credwall li{width:51%;margin:0 -.8% -.7% 0;position:relative}.credwall li:nth-child(even){margin-left:-1%}
 .credwall img{width:100%;height:auto;border-radius:2px;box-shadow:0 0 0 1px #14233b1f,0 3px 10px #14233b2b}
