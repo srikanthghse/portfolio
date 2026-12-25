@@ -211,6 +211,6 @@ summary{padding-right:2.6rem}summary:before,summary:after{width:1.15rem}
 .credwall li{width:51%;margin:0 -.8% -.7% 0;position:relative}.credwall li:nth-child(even){margin-left:-1%}
 .credwall img{width:100%;height:auto;border-radius:2px;box-shadow:0 0 0 1px #14233b1f,0 3px 10px #14233b2b}
 .credwall li:nth-child(4n+1){transform:rotate(-1.2deg)}.credwall li:nth-child(4n+2){transform:rotate(1deg) translateY(3%)}.credwall li:nth-child(4n+3){transform:rotate(.7deg)}.credwall li:nth-child(4n){transform:rotate(-.9deg) translateY(2%)}
-.credwall li:last-child:nth-child(odd){margin-left:24.5%}.credwall li:last-child img{-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
+.credwall li:last-child:nth-child(odd){margin-left:24.5%}.credwall li:last-child img,.credwall li:nth-last-child(2):nth-child(odd) img{-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
 @media(max-width:760px){.credwall{max-width:none}}
 @media print{.credwall{display:none}}
