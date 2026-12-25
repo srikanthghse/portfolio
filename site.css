@@ -196,3 +196,13 @@ summary{padding-right:2.6rem}summary:before,summary:after{width:1.15rem}
 #projects .place:before{content:"";position:absolute;inset:0 0 auto;border-top:1.5px solid var(--ink)}#projects .plate{padding-top:18px}
 #projects .plate img{margin-left:-3.5%}
 @media(max-width:760px){#projects .place{margin-top:48px}#projects .plate{padding-top:16px;margin-bottom:20px}}
+/* client certificates: overlapping rows; each row covers the foot of the one above and the last row fades out */
+.certwall{grid-column:1/-1;margin:0 0 clamp(14px,1.6vw,26px)}
+.certwall ul{display:flex;flex-wrap:wrap;justify-content:center;padding:14px 1% 0;isolation:isolate}
+.certwall li{width:26%;margin:0 -.65% -.8%;position:relative}
+.certwall img{width:100%;height:auto;border-radius:3px;box-shadow:0 0 0 1px #14233b1f,0 6px 18px #14233b2e}
+.certwall li:nth-child(4n+1){transform:rotate(-1.6deg)}.certwall li:nth-child(4n+2){transform:rotate(.9deg) translateY(3%);z-index:1}.certwall li:nth-child(4n+3){transform:rotate(-.7deg)}.certwall li:nth-child(4n){transform:rotate(1.5deg) translateY(2%);z-index:1}
+.certwall li:nth-child(n+5){z-index:2}.certwall li:nth-child(n+9){z-index:3;margin-bottom:0}
+.certwall li:nth-child(n+9) img{-webkit-mask-image:linear-gradient(#000 90%,transparent);mask-image:linear-gradient(#000 90%,transparent)}
+@media(max-width:760px){.certwall ul{padding-inline:0}.certwall li{width:51.5%;margin:0 -.9% -1.2%}.certwall li:nth-child(n+3){z-index:1}.certwall li:nth-child(n+5){z-index:2}.certwall li:nth-child(n+7){z-index:3}.certwall li:nth-child(n+9){z-index:4;margin-bottom:-1.2%}.certwall li:nth-child(11){z-index:5;margin-bottom:0}.certwall li:nth-child(9) img,.certwall li:nth-child(10) img{-webkit-mask-image:none;mask-image:none}}
+@media print{.certwall{display:none}}
