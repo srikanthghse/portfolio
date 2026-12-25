@@ -206,3 +206,11 @@ summary{padding-right:2.6rem}summary:before,summary:after{width:1.15rem}
 .certwall li:nth-child(n+9) img{-webkit-mask-image:linear-gradient(#000 90%,transparent);mask-image:linear-gradient(#000 90%,transparent)}
 @media(max-width:760px){.certwall ul{padding-inline:0}.certwall li{width:51.5%;margin:0 -.9% -1.2%}.certwall li:nth-child(n+3){z-index:1}.certwall li:nth-child(n+5){z-index:2}.certwall li:nth-child(n+7){z-index:3}.certwall li:nth-child(n+9){z-index:4;margin-bottom:-1.2%}.certwall li:nth-child(11){z-index:5;margin-bottom:0}.certwall li:nth-child(9) img,.certwall li:nth-child(10) img{-webkit-mask-image:none;mask-image:none}}
 @media print{.certwall{display:none}}
+/* credential pictures under the section title: two across, overlapping, last row fades */
+.credwall{display:flex;flex-wrap:wrap;max-width:27rem;margin-top:20px;padding:4px 0 0 1%;isolation:isolate}
+.credwall li{width:51%;margin:0 -.8% -.7% 0;position:relative}.credwall li:nth-child(even){margin-left:-1%}
+.credwall img{width:100%;height:auto;border-radius:2px;box-shadow:0 0 0 1px #14233b1f,0 3px 10px #14233b2b}
+.credwall li:nth-child(4n+1){transform:rotate(-1.2deg)}.credwall li:nth-child(4n+2){transform:rotate(1deg) translateY(3%)}.credwall li:nth-child(4n+3){transform:rotate(.7deg)}.credwall li:nth-child(4n){transform:rotate(-.9deg) translateY(2%)}
+.credwall li:last-child:nth-child(odd){margin-left:24.5%}.credwall li:last-child img{-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
+@media(max-width:760px){.credwall{max-width:none}}
+@media print{.credwall{display:none}}
