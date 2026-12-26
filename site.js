@@ -35,7 +35,7 @@ markSection()
 
 // Slideshow: cross-fades by itself. It waits while someone reads a caption or tabs in.
 const slideshow = $('.show'), track = $('.track'), slides = all('.slide')
-let at = 0, paused = matchMedia('(prefers-reduced-motion: reduce)').matches, onScreen = true, timer, startX = null, startY = 0
+let at = 0, onScreen = true, timer, startX = null, startY = 0
 function go(i, fade = true) {
   i = (i + slides.length) % slides.length
   slides.forEach((s, n) => {
@@ -50,7 +50,7 @@ function wait() {
   clearTimeout(timer)
   timer = setTimeout(async () => {
     const reading = slideshow.querySelector('.cap:hover, :focus-visible')
-    if (!paused && onScreen && !document.hidden && startX === null && !reading) {
+    if (onScreen && !document.hidden && startX === null && !reading) {
       // Have the next photo ready, so it never fades in half loaded
       await slides[(at + 1) % slides.length].querySelector('img').decode().catch(() => {})
       go(at + 1)
