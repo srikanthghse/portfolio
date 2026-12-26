@@ -73,17 +73,9 @@ track.addEventListener('touchcancel', () => { startX = null; wait() })
 new IntersectionObserver(e => { onScreen = e[0].isIntersecting }, {threshold: .4}).observe(slideshow)
 for (const s of slides) s.querySelector('img').loading = 'eager'
 go(0, false); wait()
-// Slideshow buttons: previous, pause, next
+// Small drawn icons for the certificate viewer
 const icon = (d, name) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', name); b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="' + d + '"/></svg>'; return b }
 const arrow = {back: 'M15 5l-7 7 7 7', on: 'M9 5l7 7-7 7', shut: 'M6 6l12 12M18 6L6 18'}
-const steer = document.createElement('div'), before = icon(arrow.back, 'Previous photo'), hold = icon('', 'Pause slideshow'), after = icon(arrow.on, 'Next photo')
-steer.className = 'steer'; steer.append(before, hold, after); slideshow.prepend(steer)
-const setPaused = v => { paused = v; hold.setAttribute('aria-label', v ? 'Play slideshow' : 'Pause slideshow'); hold.querySelector('path').setAttribute('d', v ? 'M8 5l11 7-11 7z' : 'M9 5v14M15 5v14') }
-setPaused(paused)
-hold.onclick = () => { setPaused(!paused); wait() }
-before.onclick = () => { go(at - 1); wait() }
-after.onclick = () => { go(at + 1); wait() }
-new ResizeObserver(() => { steer.style.top = slides[at].querySelector('img').offsetHeight - steer.offsetHeight + 'px' }).observe(slides[0].querySelector('img'))
 
 // Project filter
 const jobs = all('.jobs details'), buttons = all('.filters button')
