@@ -35,7 +35,7 @@ markSection()
 
 // Slideshow: cross-fades by itself. It waits while someone reads a caption or tabs in.
 const slideshow = $('.show'), track = $('.track'), slides = all('.slide')
-let at = 0, onScreen = true, timer, startX = null, startY = 0
+let at = 0, paused = matchMedia('(prefers-reduced-motion: reduce)').matches, onScreen = true, timer, startX = null, startY = 0
 function go(i, fade = true) {
   i = (i + slides.length) % slides.length
   slides.forEach((s, n) => {
@@ -50,7 +50,7 @@ function wait() {
   clearTimeout(timer)
   timer = setTimeout(async () => {
     const reading = slideshow.querySelector('.cap:hover, :focus-visible')
-    if (onScreen && !document.hidden && startX === null && !reading) {
+    if (!paused && onScreen && !document.hidden && startX === null && !reading) {
       // Have the next photo ready, so it never fades in half loaded
       await slides[(at + 1) % slides.length].querySelector('img').decode().catch(() => {})
       go(at + 1)
@@ -73,6 +73,17 @@ track.addEventListener('touchcancel', () => { startX = null; wait() })
 new IntersectionObserver(e => { onScreen = e[0].isIntersecting }, {threshold: .4}).observe(slideshow)
 for (const s of slides) s.querySelector('img').loading = 'eager'
 go(0, false); wait()
+// Slideshow buttons: previous, pause, next
+const icon = (d, name) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', name); b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="' + d + '"/></svg>'; return b }
+const arrow = {back: 'M15 5l-7 7 7 7', on: 'M9 5l7 7-7 7', shut: 'M6 6l12 12M18 6L6 18'}
+const steer = document.createElement('div'), before = icon(arrow.back, 'Previous photo'), hold = icon('', 'Pause slideshow'), after = icon(arrow.on, 'Next photo')
+steer.className = 'steer'; steer.append(before, hold, after); slideshow.prepend(steer)
+const setPaused = v => { paused = v; hold.setAttribute('aria-label', v ? 'Play slideshow' : 'Pause slideshow'); hold.querySelector('path').setAttribute('d', v ? 'M8 5l11 7-11 7z' : 'M9 5v14M15 5v14') }
+setPaused(paused)
+hold.onclick = () => { setPaused(!paused); wait() }
+before.onclick = () => { go(at - 1); wait() }
+after.onclick = () => { go(at + 1); wait() }
+new ResizeObserver(() => { steer.style.top = slides[at].querySelector('img').offsetHeight - steer.offsetHeight + 'px' }).observe(slides[0].querySelector('img'))
 
 // Project filter
 const jobs = all('.jobs details'), buttons = all('.filters button')
@@ -166,6 +177,22 @@ $('#reset').onclick = () => { areas = start(); people(); totals() }
 people(); totals()
 $('#tracker').hidden = false
 if (location.hash) openTarget()
+
+// Certificates open large, one at a time
+const viewer = document.createElement('dialog'), big = document.createElement('img'), words = document.createElement('p'), spot = document.createElement('p')
+const vBack = icon(arrow.back, 'Previous certificate'), vNext = icon(arrow.on, 'Next certificate'), vShut = icon(arrow.shut, 'Close')
+const vBar = document.createElement('div'); vBar.className = 'vbar'; vBar.append(spot, vBack, vNext, vShut)
+viewer.className = 'viewer'; viewer.setAttribute('aria-label', 'Certificate'); words.className = 'words-v'; words.setAttribute('aria-live', 'polite'); viewer.append(vBar, big, words); document.body.append(viewer)
+let set = [], nth = 0
+const look = n => { nth = (n + set.length) % set.length; const i = set[nth]; big.src = i.src; big.width = i.getAttribute('width'); big.height = i.getAttribute('height'); big.alt = i.alt; words.textContent = i.alt.replace(/(, awarded to|,) Srikanth Gubbala[.]$/, '.'); spot.textContent = (nth + 1) + ' of ' + set.length }
+const openView = (group, n) => { set = group; look(n); viewer.showModal() }
+vBack.onclick = () => look(nth - 1); vNext.onclick = () => look(nth + 1); vShut.onclick = () => viewer.close()
+viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close() })
+viewer.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') look(nth - 1); if (e.key === 'ArrowRight') look(nth + 1) })
+for (const wall of all('.credwall, .awards')) { const group = [...wall.querySelectorAll('img')]; group.forEach((i, n) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'zoom'; b.setAttribute('aria-haspopup', 'dialog'); i.before(b); b.append(i); b.onclick = () => openView(group, n) }) }
+const proof = {'Accident Investigation': 'oregon', 'NFPA 70E': 'nfpa', 'Personnel Safety': 'psms', 'OSHA 30': 'osha30', 'ISO 45001': 'iso', 'ESG Reporting': 'esg', 'First Aid': 'aha', 'Managing Safely': 'iosh', 'Fire Risk': 'fire'}
+const shown = all('#credentials .credwall img')
+for (const row of all('.creds li')) { const title = row.querySelector('b').textContent, key = Object.keys(proof).find(k => title.includes(k)), n = key ? shown.findIndex(i => i.src.includes('cred-' + proof[key] + '.')) : -1; if (n < 0) continue; const b = document.createElement('button'); b.type = 'button'; b.className = 'see'; b.textContent = 'View'; b.setAttribute('aria-label', 'View certificate: ' + title); b.setAttribute('aria-haspopup', 'dialog'); b.onclick = () => openView(shown, n); row.append(b) }
 
 // Contact form writes an email draft on the visitor's own device
 const form = $('form'), line = $('#status'), to = 'srigubbala11@gmail.com'
