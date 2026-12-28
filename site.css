@@ -108,7 +108,7 @@ summary:before,summary:after{content:"";position:absolute;right:18px;top:29px;wi
 .field{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 6%;padding-top:30px;margin-bottom:clamp(36px,5vw,72px);border-top:1px solid var(--rule)}.field>h3{grid-column:1;grid-row:1/9}
 article{position:relative;grid-column:2;display:grid;grid-template-columns:minmax(0,10.5em) 1fr;gap:4px 28px;padding:0 0 42px 30px}
 article:before{content:"";position:absolute;left:4px;top:12px;bottom:-12px;width:1px;background:var(--rule)}article:after{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;border-radius:50%;background:var(--lamp);box-shadow:0 0 14px 3px #ffb64866}article:has(>span:empty):after{display:none}article:last-of-type:before{bottom:42px}
-article time{color:var(--sky);font-weight:560}article h4{font-size:1.3rem;line-height:1.25;margin:0}.org{font-weight:560;color:var(--sky)}article p+p{margin-top:.6em}
+article time{color:var(--sky);font-weight:560}article h4{font-size:1.3rem;line-height:1.25;margin:0}.org{font-weight:560;color:var(--sky)}article h4+p:not(.org){margin-top:.6em}article p+p{margin-top:.6em}
 .related{display:flex;flex-wrap:wrap;gap:4px 22px}.related a{color:var(--lamp);font-weight:600;padding-block:5px}
 figure{margin-top:26px}blockquote{font-size:clamp(1.2rem,1.6vw,1.5rem);line-height:1.42;color:var(--white)}figcaption{margin-top:8px}
 /* certificate slideshow: one in front, the rest turned away in depth */
